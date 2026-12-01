@@ -10,8 +10,8 @@
                 thunderbird-sync = {
                     Unit = {
                         Description = "Run Thunderbird headless to sync mail";
-                        After = ["NetworkManager-wait-online.service"];
-                        Requires = ["NetworkManager-wait-online.service"];
+                        After = ["network-wait-online.service"];
+                        Requires = ["network-wait-online.service"];
                     };
                     Service = {
                         Type = "simple";
@@ -31,7 +31,7 @@
                         Persistent = true;
                     };
                     Install = {
-                        WantedBy = ["timers.target"];
+                        WantedBy = ["network-dependent.target"];
                     };
                 };
             };
