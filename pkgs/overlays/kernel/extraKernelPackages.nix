@@ -1,7 +1,4 @@
-{
-  lib,
-  ...
-}: final: prev: {
+{lib, ...}: final: prev: {
     kernelPackagesExtensions =
         prev.kernelPackagesExtensions
         ++ [

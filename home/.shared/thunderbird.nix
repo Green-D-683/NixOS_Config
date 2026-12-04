@@ -5,6 +5,15 @@
     ...
 }: {
     config = lib.mkIf config.programs.thunderbird.enable {
+        programs.thunderbird = {
+            languagePacks = ["en-GB"];
+            settings = {
+                "spellchecker.dictionary" = "en-GB";
+                "browser.policies.runOncePerModification.requestedLocales" = ["en-GB"];
+                "intl.locale.requested" = "en-GB";
+            };
+        };
+
         systemd.user = {
             services = {
                 thunderbird-sync = {
