@@ -1,0 +1,3 @@
+[submodule "sops-crypt"]
+	path = sops/crypt
+	url = git@github.com:Green-D-683/sops-nix-secrets.git
