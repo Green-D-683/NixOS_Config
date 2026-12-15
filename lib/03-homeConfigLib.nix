@@ -44,6 +44,11 @@
                     default = true;
                     description = "Enable SOPS for this User";
                 };
+                modulePrograms = mkOption {
+                    type = lib.types.listOf lib.types.str;
+                    default = [];
+                    description = "Programs to enable the modules and associated configuration for";
+                };
             };
         });
 

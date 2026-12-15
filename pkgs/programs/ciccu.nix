@@ -1,3 +1,6 @@
-{pkgs, ...}: (with pkgs; [
-    #openlp
-])
+{pkgs, ...}: {
+    packages = with pkgs; [
+        #openlp
+    ];
+    programs = [];
+}

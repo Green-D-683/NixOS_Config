@@ -204,7 +204,7 @@
             fish.enable = false;
         }
 
-        (lib.mkIf (builtins.elem "core_gui" config.userModule.install-lists) {
+        (lib.mkIf (builtins.elem "thunderbird" config.userModule.modulePrograms) {
             firefox = {
                 enable = true;
                 package = pkgs.firefox;
@@ -213,10 +213,16 @@
                     pkgs.firefoxpwa
                 ];
             };
+        })
+
+        (lib.mkIf (builtins.elem "thunderbird" config.userModule.modulePrograms) {
             thunderbird = {
                 enable = true;
                 profiles = {};
             };
+        })
+
+        (lib.mkIf (builtins.elem "core_gui" config.userModule.install-lists) {
             rquickshare.enable = true;
         })
 

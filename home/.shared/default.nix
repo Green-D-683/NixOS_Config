@@ -4,7 +4,7 @@
     pkgs,
     ...
 }: {
-    imports = lib.getDir (./.);
+    imports = lib.getDir ./.;
 
     ## Use this to pass extra arguments to home-manager
     options = let
@@ -60,7 +60,9 @@
         };
     };
 
-    config = {
+    config = let
+        packageLists = lib.attrMergeRec.attrListMerge (builtins.map (x: (import ../../pkgs/programs/${x}.nix {inherit pkgs;})) config.userModule.install-lists);
+    in {
         programs = {
             plasma = {
                 enable = true;
@@ -83,14 +85,15 @@
 
         userModule = let
             cfg = config.args.cfg;
-        in (
-            if config.isNixOS
-            then (lib.getUser config.home.username cfg.nixos)
-            else cfg.hm
-        );
+        in
+            lib.attrMergeRec.mergeAttrsRecComb (
+                if config.isNixOS
+                then (lib.getUser config.home.username cfg.nixos)
+                else cfg.hm
+            ) {modulePrograms = packageLists.programs;};
 
         home = {
-            packages = (builtins.concatLists (builtins.map (x: import ../../pkgs/programs/${x}.nix {inherit pkgs;}) config.userModule.install-lists)) ++ (with pkgs; [home-manager nil]) ++ (lib.optionals (pkgs.stdenv.hostPlatform.system == "x86_64-linux") [pkgs.steam-run]) ++ (lib.optional (config.isNixOS == false) pkgs.btop);
+            packages = (packageLists.packages) ++ (with pkgs; [home-manager nil]) ++ (lib.optionals (pkgs.stdenv.hostPlatform.system == "x86_64-linux") [pkgs.steam-run]) ++ (lib.optional (config.isNixOS == false) pkgs.btop);
             sessionVariables = {
                 "EDITOR" = lib.mkDefault "${pkgs.nano}/bin/nano";
             };
