@@ -1,3 +1,4 @@
 [submodule "sops-crypt"]
 	path = sops/crypt
+	branch = main
 	url = git@github.com:Green-D-683/sops-nix-secrets.git
