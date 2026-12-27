@@ -13,9 +13,10 @@
             imm = f dir;
             subDirs = getSubDirNames dir;
         in
-            if (subDirs != [])
-            then imm ++ (lib.lists.flatten (builtins.map (subdir: (mapDirRec f "${dir}/${subdir}")) subDirs))
-            else imm;
+            if (subDirs != []) then
+                imm ++ (lib.lists.flatten (builtins.map (subdir: (mapDirRec f "${dir}/${subdir}")) subDirs))
+            else
+                imm;
 
         getDir = getNixFilesF;
 

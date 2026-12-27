@@ -16,9 +16,10 @@
             if (builtins.elem "rpi4" config.systemConfig.extraHardware)
             then # Raspberry Pi 4 Specific Kernel
                 lib.mkForce pkgs.linuxKernel.packages.linux_rpi4
-            else if (config.systemConfig.optimiseFor == "laptop")
-            then lib.mkDefault pkgs.linuxPackages_latest
-            else lib.mkDefault pkgs.linuxPackages_zen
+            else if (config.systemConfig.optimiseFor == "laptop") then
+                lib.mkDefault pkgs.linuxPackages_latest
+            else
+                lib.mkDefault pkgs.linuxPackages_zen
         );
 
         # Allow emulate common cross-systems

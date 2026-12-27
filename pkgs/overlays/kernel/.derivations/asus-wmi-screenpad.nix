@@ -22,21 +22,22 @@ let
     # Same version -> patch mapping as upstream's prepare-for-current-kernel.sh
     kver = lib.versions.majorMinor kernel.version;
     patchFile =
-        if lib.versionAtLeast kver "7.0"
-        then "patch7.0"
-        else if lib.versionAtLeast kver "6.19"
-        then "patch6.19"
-        else if lib.versionAtLeast kver "6.17"
-        then "patch6.17"
-        else if lib.versionAtLeast kver "6.11"
-        then "patch6.11"
-        else if lib.versionAtLeast kver "6.2"
-        then "patch6.2"
-        else if lib.versionAtLeast kver "6.0"
-        then "patch6.0"
-        else if lib.versionAtLeast kver "5.8"
-        then "patch5.8"
-        else "patch";
+        if lib.versionAtLeast kver "7.0" then
+            "patch7.0"
+        else if lib.versionAtLeast kver "6.19" then
+            "patch6.19"
+        else if lib.versionAtLeast kver "6.17" then
+            "patch6.17"
+        else if lib.versionAtLeast kver "6.11" then
+            "patch6.11"
+        else if lib.versionAtLeast kver "6.2" then
+            "patch6.2"
+        else if lib.versionAtLeast kver "6.0" then
+            "patch6.0"
+        else if lib.versionAtLeast kver "5.8" then
+            "patch5.8"
+        else
+            "patch";
 in
     stdenv.mkDerivation {
         pname = "asus-wmi-screenpad";

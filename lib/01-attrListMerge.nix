@@ -8,11 +8,12 @@
                     p
                     // {
                         ${kv.name} = (
-                            if builtins.isAttrs kv.value
-                            then _mergeAttrsRec combLists (a.${kv.name} or {}) kv.value
-                            else if combLists && builtins.isList kv.value
-                            then (a.${kv.name} or []) ++ kv.value
-                            else kv.value
+                            if builtins.isAttrs kv.value then
+                                _mergeAttrsRec combLists (a.${kv.name} or {}) kv.value
+                            else if combLists && builtins.isList kv.value then
+                                (a.${kv.name} or []) ++ kv.value
+                            else
+                                kv.value
                         );
                     })
                 {}
