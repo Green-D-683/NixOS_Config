@@ -9,16 +9,15 @@
         screenpadSetup = pkgs.writeScript "setup-screenpad" ''
             #!${pkgs.runtimeShell}
             ${pkgs.coreutils}/bin/echo "Setting up Screenpad" >&2
-            ${pkgs.coreutils}/bin/chmod a+w "/sys/class/leds/$1/brightness"
-            ${pkgs.coreutils}/bin/echo "Set lcd brightness permissions finished $?" >&2
-            ${pkgs.coreutils}/bin/echo 0 > "/sys/class/leds/$1/brightness"
+            ${pkgs.coreutils}/bin/chmod a+w "/sys/class/backlight/$1/bl_power"
+            ${pkgs.coreutils}/bin/echo "Set backlight brightness permissions finished $?" >&2
+            ${pkgs.coreutils}/bin/echo 4 > "/sys/class/backlight/$1/bl_power"
             ${pkgs.coreutils}/bin/echo "Turn off screenpad on boot finished $?" >&2
             exit 0
         '';
         screenpadSetupUdev = ''
-            # rules for asus_nb_wmi devices
-            # make screenpad backlight brightness write-able by everyone
-            ACTION=="add", SUBSYSTEM=="leds", KERNEL=="asus::screenpad", TAG+="systemd", ENV{SYSTEMD_WANTS}+="screenpad-setup@%k.service"
+            # turn the ScreenPad off at boot
+            ACTION=="add", SUBSYSTEM=="backlight", KERNEL=="asus_screenpad", TAG+="systemd", ENV{SYSTEMD_WANTS}+="screenpad-setup@%k.service"
         '';
         screenpadSetupService = {
             description = "Screenpad Setup";
@@ -33,6 +32,9 @@
                 RemainAfterExit = "yes";
                 ExecStart = "${screenpadSetup} %i";
             };
+            before = ["sysinit.target"];
+            wants = ["systemd-udev-trigger.service"];
+            after = ["systemd-udev-trigger.service"];
         };
     in {
         userConfig.hardwareSpecific.screenpad = true;
@@ -45,10 +47,6 @@
         ];
 
         boot = {
-            extraModulePackages = [
-                config.boot.kernelPackages.asus-wmi-screenpad
-                #(pkgs.asus-wmi-screenpad-for-kernel config.boot.kernelPackages.kernel)
-            ];
             kernelModules = [
                 "asus-nb-wmi"
             ];
@@ -69,7 +67,7 @@
             screenpad-sleep = pkgs.writeScript "screenpad-sleep" ''
                 #!${pkgs.bash}/bin/bash
 
-                BRIGHTNESS_FILE=/sys/class/leds/asus\:\:screenpad/brightness
+                BRIGHTNESS_FILE=/sys/class/backlight/asus_screenpad/bl_power
 
                 if [ ! -f $BRIGHTNESS_FILE ]; then
                     exit 0
@@ -95,7 +93,7 @@
                         exit $?
                         ;;
                     resume)
-                        ${screenpadSetup} asus\:\:screenpad
+                        ${screenpadSetup} asus_screenpad
                         RestoreBrightness
                         exit 0
                         ;;
@@ -116,7 +114,6 @@
             };
             screenpad-suspend-then-hibernate = {
                 description = "Screenpad hibernate actions";
-                #path = [ pkgs.kbd ];
                 serviceConfig = {
                     Type = "oneshot";
                     ExecStart = "${screenpad-sleep} 'hibernate'";
@@ -124,6 +121,7 @@
                 before = ["systemd-suspend.service" "systemd-suspend-then-hibernate.service" "systemd-hibernate.service"];
                 requiredBy = ["systemd-suspend.service" "systemd-suspend-then-hibernate.service" "systemd-hibernate.service"];
             };
+            "systemd-backlight@backlight:asus_screenpad".enable = false;
         };
     });
 }
