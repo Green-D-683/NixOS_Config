@@ -1,14 +1,12 @@
 {
-    pkgs,
-    lib,
+    nix,
+    pkgScript,
     ...
 }:
-lib.pkgScript {
-    inherit pkgs;
+pkgScript {
     name = "cleanup";
     scriptFile = ./cleanup.sh;
-    runtimeDeps = with pkgs; [
-        sudo
+    runtimeDeps = [
         nix
     ];
 }

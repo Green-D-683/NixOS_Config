@@ -1,13 +1,16 @@
 {
-    pkgs,
-    lib,
+    pkgScript,
+    kdePackages,
+    gnused,
+    gnugrep,
+    coreutils,
+    python3Minimal,
     ...
 }:
-lib.pkgScript rec {
-    inherit pkgs;
+pkgScript rec {
     name = "screenPadOff";
     scriptFile = ./${name}.sh;
-    runtimeDeps = with pkgs; [
+    runtimeDeps = [
         kdePackages.libkscreen
         gnused
         gnugrep

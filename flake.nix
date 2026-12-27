@@ -197,8 +197,7 @@
                                 lib.lists.map
                                 (
                                     n:
-                                        lib.pkgScript {
-                                            inherit pkgs;
+                                        pkgs.pkgScript {
                                             name = n;
                                             scriptFile = ./scripts/${n}.sh;
                                             runtimeDeps = with pkgs; (
@@ -232,44 +231,9 @@
                         )
                     );
 
-                packages = let
-                    package = name: {
-                        ${name} = import ./pkgs/derivations/contained/${name} {
-                            inherit pkgs;
-                            lib = self.lib;
-                        };
-                    };
-                in
-                    lib.attrListMerge (builtins.map package (lib.getSubDirNames ./pkgs/derivations/contained));
+                packages = lib.genAttrs (lib.getSubDirNames ./pkgs/derivations/contained) (name: pkgs.${name});
 
-                formatter = pkgs.treefmt.withConfig {
-                    settings.formatter.default = {
-                        command = let
-                            alejandra =
-                                if lib.versionAtLeast pkgs.alejandra.version "4.2"
-                                then pkgs.alejandra
-                                else
-                                    pkgs.alejandra.overrideAttrs (old: {
-                                        version = "4.2-pre";
-                                        src = pkgs.fetchFromGitHub {
-                                            owner = "kamadorueda";
-                                            repo = "alejandra";
-                                            rev = "e03126cf2cb58a2c07a138277e75acfd82ba1023";
-                                            hash = "sha256-wyYMQ8Z/YeAdQ69DtFO/cixMnvazwuonLi2K7y00+vM=";
-                                        };
-                                        cargoHash = "sha256-GGEWU5G+mfaX0stusxQv5559sbD5++UT2FGDPiNc/Dw=";
-                                    });
-                        in "${alejandra}/bin/alejandra";
-                        options = [
-                            "--experimental-config"
-                            ((pkgs.formats.toml {}).generate "alejandra.toml" {
-                                indentation = "FourSpaces";
-                                preserve_one_line_attr_sets = true;
-                            })
-                        ];
-                        includes = ["*.nix"];
-                    };
-                };
+                formatter = pkgs.formatter;
             }
         );
 }
