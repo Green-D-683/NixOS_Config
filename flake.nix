@@ -5,6 +5,9 @@
         nixpkgs = {
             url = "github:NixOS/nixpkgs/nixos-unstable";
         };
+        stable-pkgs = {
+            url = "github:NixOS/nixpkgs/nixos-26.11";
+        };
         nixpkgs-openlp = {
             url = "github:Green-D-683/nixpkgs/openlp";
         };

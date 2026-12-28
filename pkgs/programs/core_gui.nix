@@ -55,7 +55,8 @@
             qt6.qtquick3dphysics
             qt6.qtquick3d
 
-            rquickshare
+            #rquickshare
+            kdePackages.kuickshare
             audio-sharing
 
             signal-desktop
