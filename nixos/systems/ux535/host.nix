@@ -4,4 +4,5 @@
     extraModules = [
         self.inputs.nixos-hardware.nixosModules.asus-zenbook-ux535
     ];
+    hm-host = "ux535";
 }

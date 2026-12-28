@@ -1,6 +1,7 @@
 {
     lib,
     stdenv,
+    ...
 }:
 stdenv.mkDerivation rec {
     name = "resources";

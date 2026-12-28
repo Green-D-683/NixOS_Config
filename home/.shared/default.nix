@@ -40,6 +40,15 @@
                         type = types.bool;
                         default = false;
                     };
+                    host = lib.mkOption {
+                        type = types.str;
+                        default =
+                            if (config.isNixOS) then
+                                config.args.cfg.nixos.host
+                            else
+                                "default";
+                        description = "hostname for host-specific configuration";
+                    };
                 };
             };
             default = {};
@@ -51,12 +60,12 @@
         isNixOS = lib.mkOption {
             type = types.bool;
             visible = false;
-            default = false;
+            default = config.args.isNixOS;
         };
         isNixOnDroid = lib.mkOption {
             type = types.bool;
             visible = false;
-            default = false;
+            default = config.args.isNixOnDroid;
         };
     };
 
@@ -73,24 +82,18 @@
             };
         };
 
-        isNixOS =
-            if config.args ? isNixOS
-            then config.args.isNixOS
-            else false;
-
-        isNixOnDroid =
-            if config.args ? isNixOnDroid
-            then config.args.isNixOnDroid
-            else false;
-
         userModule = let
             cfg = config.args.cfg;
         in
-            lib.attrMergeRec.mergeAttrsRecComb (
-                if config.isNixOS
-                then (lib.getUser config.home.username cfg.nixos)
-                else cfg.hm
-            ) {modulePrograms = packageLists.programs;};
+            # Make Usermodule values default priority so that defaults can be overridden by users
+            lib.mapAttrsRecursive (_: v: lib.mkDefault v) (
+                lib.attrMergeRec.mergeAttrsRecComb (
+                    if config.isNixOS then
+                        (lib.getUser config.home.username cfg.nixos)
+                    else
+                        cfg.hm
+                ) {modulePrograms = packageLists.programs;}
+            );
 
         home = {
             packages = (packageLists.packages) ++ (with pkgs; [home-manager nil]) ++ (lib.optionals (pkgs.stdenv.hostPlatform.system == "x86_64-linux") [pkgs.steam-run]) ++ (lib.optional (config.isNixOS == false) pkgs.btop);

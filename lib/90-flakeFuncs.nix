@@ -24,6 +24,8 @@
             system,
             configModule,
             extraModules ? [],
+            hm-host ? "default",
+            ...
         }: (
             lib.nixosSystem rec {
                 inherit system;
@@ -32,6 +34,9 @@
                 modules =
                     [
                         self.nixosModules.default
+                        ({...}: {
+                            config.userConfig.host = hm-host;
+                        })
                     ]
                     ++ (lib.optional (configModule != null) self.nixosModules.${configModule})
                     ++ extraModules

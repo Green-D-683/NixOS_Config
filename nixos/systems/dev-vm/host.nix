@@ -4,4 +4,5 @@
     # platform = "aarch64-linux";
     extraModules = [
     ];
+    hm-host = "dev-vm";
 }

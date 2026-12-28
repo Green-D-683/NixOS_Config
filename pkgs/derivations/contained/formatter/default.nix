@@ -4,6 +4,7 @@
     fetchFromGitHub,
     formats,
 
+    self,
     lib,
     configOverrides ? {},
     ...
@@ -13,7 +14,7 @@
         preserve_one_line_attr_sets = true;
         if_then_on_one_line = true;
     };
-    configFinal = lib.mergeAttrsRecComb configBase configOverrides;
+    configFinal = self.lib.mergeAttrsRecComb configBase configOverrides;
     alejandra_pkg =
         if lib.versionAtLeast alejandra.version "4.2" then
             alejandra

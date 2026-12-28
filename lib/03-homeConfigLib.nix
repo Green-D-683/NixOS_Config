@@ -50,6 +50,11 @@
                     default = [];
                     description = "Programs to enable the modules and associated configuration for";
                 };
+                wallpaper = mkOption {
+                    type = with lib.types; nullOr (oneOf [path (enum ["unset"])]);
+                    default = null;
+                    description = "Wallpaper to set for the user";
+                };
             };
         });
 
@@ -83,6 +88,12 @@
                         default = {
                             "default" = {};
                         };
+                    };
+
+                    host = lib.mkOption {
+                        type = types.str;
+                        default = "default";
+                        description = "hostname for host-specific configuration";
                     };
                 };
             };

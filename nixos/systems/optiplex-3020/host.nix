@@ -3,4 +3,5 @@
     platform = "x86_64-linux";
     extraModules = [
     ];
+    hm-host = "3020";
 }
