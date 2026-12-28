@@ -24,8 +24,6 @@
             system,
             configModule,
             extraModules ? [],
-            hm-host ? "default",
-            ...
         }: (
             lib.nixosSystem rec {
                 inherit system;
@@ -34,9 +32,6 @@
                 modules =
                     [
                         self.nixosModules.default
-                        ({...}: {
-                            config.userConfig.host = hm-host;
-                        })
                     ]
                     ++ (lib.optional (configModule != null) self.nixosModules.${configModule})
                     ++ extraModules
@@ -56,6 +51,7 @@
                     spec.extraModules
                     ++ [
                         {
+                            userConfig.host = spec.hm-host;
                             environment.sessionVariables.NIXOS_SYSTEM_NAME = spec.name;
                         }
                     ];

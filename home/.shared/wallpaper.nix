@@ -7,19 +7,19 @@
     userModuleValue = config.userModule.wallpaper;
     defaultValue =
         if
-            (builtins.pathExists "${pkgs.resources}/backgrounds/${config.home.username}/${config.args.host}.png")
+            (builtins.pathExists "${pkgs.resources}/share/resources/backgrounds/${config.home.username}/${config.args.host}.png")
         then
-            "${pkgs.resources}/backgrounds/${config.home.username}/${config.args.host}.png"
+            "${pkgs.resources}/share/resources/backgrounds/${config.home.username}/${config.args.host}.png"
         else if
-            (builtins.pathExists "${pkgs.resources}/backgrounds/${config.home.username}/default.png")
+            (builtins.pathExists "${pkgs.resources}/share/resources/backgrounds/${config.home.username}/default.png")
         then
-            "${pkgs.resources}/backgrounds/${config.home.username}/default.png"
+            "${pkgs.resources}/share/resources/backgrounds/${config.home.username}/default.png"
         else if
-            (builtins.pathExists "${pkgs.resources}/backgrounds/${config.args.host}.png")
+            (builtins.pathExists "${pkgs.resources}/share/resources/backgrounds/${config.args.host}.png")
         then
-            "${pkgs.resources}/backgrounds/${config.args.host}.png"
+            "${pkgs.resources}/share/resources/backgrounds/${config.args.host}.png"
         else
-            "${pkgs.resources}/backgrounds/default.png";
+            "${pkgs.resources}/share/resources/backgrounds/default.png";
 in {
     config = lib.mkIf (config.userModule.gui) {
         programs.plasma.workspace.wallpaper =
