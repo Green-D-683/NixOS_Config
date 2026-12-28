@@ -182,6 +182,17 @@
                     inherit self lib inputs;
                 };
             };
+
+            overlay = final: prev:
+                lib.attrListMerge (
+                    lib.lists.map (overlay_comp: overlay_comp final prev) (
+                        import ./pkgs/overlays {
+                            inherit inputs;
+                            lib = lib;
+                            inherit self;
+                        }
+                    )
+                );
         }
         // flake-utils.lib.eachDefaultSystem (
             system: let
@@ -195,6 +206,10 @@
                                 nixd
                                 sops
                                 age
+                                (pkgs.writeShellScriptBin "nix" ''
+                                    ulimit -s "$(ulimit -Hs)"
+                                    exec ${lib.getExe pkgs.nix} "$@"
+                                '')
                             ]
                             ++ (
                                 lib.lists.map
@@ -219,20 +234,11 @@
                                     )
                                 )
                             );
+                        env.NIX_CONFIG = "max-call-depth = 100000";
                     };
                 };
 
-                overlays = final: prev:
-                    lib.attrListMerge (
-                        lib.lists.map (overlay: overlay final prev) (
-                            import ./pkgs/overlays {
-                                inherit inputs;
-                                inherit system;
-                                lib = lib;
-                                inherit self;
-                            }
-                        )
-                    );
+                overlays = builtins.warn "`<flake>.overlays.${system}` is deprecated, and will be removed at a future date, please switch to `<flake>.overlay`" self.overlay;
 
                 packages = lib.genAttrs (lib.getSubDirNames ./pkgs/derivations/contained) (name: pkgs.${name});
 

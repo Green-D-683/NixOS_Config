@@ -1,7 +1,6 @@
 {
     inputs,
-    system,
     lib,
     self,
 }:
-lib.importDirRec ./. {inherit inputs system self lib;}
+lib.importDirRec ./. {inherit inputs self lib;}

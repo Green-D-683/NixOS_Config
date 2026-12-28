@@ -7,7 +7,7 @@
         pkgsForSys = system:
             import self.inputs.nixpkgs {
                 system = system;
-                overlays = [self.overlays.${system}];
+                overlays = [self.overlay];
                 config = {
                     allowBroken = true;
                     allowUnfree = true;

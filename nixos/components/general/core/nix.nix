@@ -14,6 +14,7 @@
                 ];
                 sandbox = true;
                 extra-sandbox-paths = ["/dev" "/sys" "/proc"];
+                max-call-depth = 100000;
             };
             extraOptions = ''
                 experimental-features = nix-command flakes
