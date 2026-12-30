@@ -4,7 +4,7 @@
     pkgs,
     ...
 }: {
-    imports = lib.getDir ./.;
+    imports = lib.getDirRec ./.;
 
     ## Use this to pass extra arguments to home-manager
     options = let

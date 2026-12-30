@@ -2,5 +2,7 @@
     packages = with pkgs; [
         #openlp
     ];
-    programs = [];
+    programs = [
+        "firefox"
+    ];
 }

@@ -8,6 +8,8 @@
     #   ./plasma.nix
     # ];
 
+    userModule.install-lists = ["ciccu"];
+
     # Home Manager needs a bit of information about you and the paths it should manage.
     home = {
         username = "ciccu";
@@ -22,7 +24,6 @@
             (with pkgs; [
                 home-manager
                 #openlp
-                firefox
                 vlc
                 libreoffice
                 zoom-us
@@ -44,14 +45,6 @@
         ## Git
         git = {
             enable = true;
-        };
-        firefox = {
-            enable = true;
-            package = pkgs.firefox;
-            nativeMessagingHosts = with pkgs; [
-                kdePackages.plasma-browser-integration
-                firefoxpwa
-            ];
         };
 
         direnv = {

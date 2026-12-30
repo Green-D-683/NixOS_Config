@@ -205,17 +205,6 @@
         }
 
         (lib.mkIf (builtins.elem "thunderbird" config.userModule.modulePrograms) {
-            firefox = {
-                enable = true;
-                package = pkgs.firefox;
-                nativeMessagingHosts = [
-                    pkgs.kdePackages.plasma-browser-integration
-                    pkgs.firefoxpwa
-                ];
-            };
-        })
-
-        (lib.mkIf (builtins.elem "thunderbird" config.userModule.modulePrograms) {
             thunderbird = {
                 enable = true;
                 profiles = {};
