@@ -66,11 +66,14 @@
             };
         };
 
+        services.udev.extraRules = ''
+            ACTION=="add", SUBSYSTEM=="graphics", KERNEL=="fb1", TAG+="systemd", ENV{SYSTEMD_WANTS}+="con2fbmap-setup.service"
+        '';
+
         # Bind TTY4 to external displays
         systemd.services.con2fbmap-setup = {
             description = "Map TTY4 to External Monitor Framebuffer";
-            wantedBy = ["multi-user.target"];
-            after = ["systemd-udev-settle.service"];
+            unitConfig.ConditionPathExists = "/dev/fb1";
             serviceConfig = {
                 Type = "oneshot";
                 ExecStart = "${pkgs.fbset}/bin/con2fbmap 4 1";
