@@ -27,7 +27,7 @@ in {
                     cfg = config.userConfig;
                 in {
                     ${name} =
-                        import "${(lib.getUser name cfg).moduleDir}/${name}/home/default.nix" {withSecrets = true;} {inherit pkgs lib cfg;};
+                        import "${(lib.getUser name cfg).moduleDir}/${name}/home/default.nix" {withSecrets = true;};
                 })
                 config.userConfig.users);
             sharedModules = [
@@ -42,6 +42,7 @@ in {
                 self.homeManagerModules.shared
             ];
             backupFileExtension = "backup";
+            extraSpecialArgs = {inherit lib pkgs;};
         };
 
         userConfig.users = lib.mkDefault (lib.lists.filter (u: u != "default") (builtins.attrNames config.userConfig.userModules));

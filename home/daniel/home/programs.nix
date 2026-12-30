@@ -222,10 +222,6 @@
             };
         })
 
-        (lib.mkIf (builtins.elem "core_gui" config.userModule.install-lists) {
-            # rquickshare.enable = true;
-        })
-
         (lib.mkIf (builtins.elem "devkit" config.userModule.install-lists) {
             vscode = {
                 enable = true;

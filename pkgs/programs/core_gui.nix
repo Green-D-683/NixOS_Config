@@ -128,5 +128,6 @@
     programs = [
         "firefox"
         "thunderbird"
+        "kuickshare"
     ];
 }

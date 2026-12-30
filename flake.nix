@@ -172,7 +172,7 @@
             # TODO - Export Lib overlay to allow override of user directories
             lib = import ./lib {
                 inherit self;
-                lib = nixpkgs.lib;
+                lib = nixpkgs.lib.extend (_: _: home-manager.lib);
             };
 
             nixOnDroidConfigurations.default = nix-on-droid.lib.nixOnDroidConfiguration {
