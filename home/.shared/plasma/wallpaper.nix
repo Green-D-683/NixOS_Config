@@ -22,15 +22,18 @@
             "${pkgs.resources}/share/resources/backgrounds/default.png";
 in {
     config = lib.mkIf (config.userModule.gui) {
-        programs.plasma.workspace.wallpaper =
-            if (userModuleValue == "unset") then
-                null
-            else if (isNull userModuleValue) then
-                if (builtins.pathExists defaultValue) then
-                    defaultValue
-                else
+        programs.plasma.workspace = {
+            wallpaper =
+                if (userModuleValue == "unset") then
                     null
-            else
-                userModuleValue;
+                else if (isNull userModuleValue) then
+                    if (builtins.pathExists defaultValue) then
+                        defaultValue
+                    else
+                        null
+                else
+                    userModuleValue;
+            wallpaperFillMode = "preserveAspectCrop";
+        };
     };
 }

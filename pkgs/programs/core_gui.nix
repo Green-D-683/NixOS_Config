@@ -21,7 +21,6 @@
             # Runners
             appimage-run
             # jre_minimal
-            galaxy-buds-client
             gnome-network-displays
             # More General Programs
             widevine-cdm
