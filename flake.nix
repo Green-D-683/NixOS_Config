@@ -159,7 +159,7 @@
                 };
                 # Sets up a systemd service to automatically mount configured rclone remotes when network online
                 rclone = {...}: {
-                    imports = [./home/.shared/rclone.nix];
+                    imports = [./home/.shared/network/rclone.nix ./home/.shared/network/nm-wait-online.nix];
                 };
                 # User configuration for daniel
                 daniel = import ./home/daniel/home {withSecrets = true;};
