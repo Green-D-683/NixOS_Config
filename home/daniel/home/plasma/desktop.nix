@@ -4,7 +4,6 @@
     ...
 }: {
     programs.plasma = {
-        enable = true;
         desktop = {
             mouseActions = {
                 leftClick = "applicationLauncher";
@@ -12,9 +11,6 @@
                 rightClick = "contextMenu";
                 verticalScroll = "switchWindow";
             };
-        };
-
-        shortcuts = {
         };
     };
 }
