@@ -2,7 +2,6 @@
     config,
     pkgs,
     lib,
-    system,
     ...
 }: {
     config.boot = lib.mkIf (!config.isISO) {
@@ -23,7 +22,7 @@
         );
 
         # Allow emulate common cross-systems
-        binfmt.emulatedSystems = lib.lists.remove system [
+        binfmt.emulatedSystems = lib.lists.remove pkgs.stdenv.targetPlatform.system [
             "aarch64-linux"
             "x86_64-linux"
         ];

@@ -139,7 +139,7 @@
                         pkgs = lib.pkgsForSys system;
                         #system = "x86_64-linux";
                         modules = [
-                            (import ./home/daniel/home/default.nix {withSecrets = true;})
+                            (import ./home/daniel/home/default.nix)
                             #self.homeManagerModules.shared
                         ];
                         extraSpecialArgs = {inherit inputs;};
@@ -162,9 +162,9 @@
                     imports = [./home/.shared/network/rclone.nix ./home/.shared/network/nm-wait-online.nix];
                 };
                 # User configuration for daniel
-                daniel = import ./home/daniel/home {withSecrets = true;};
+                daniel = import ./home/daniel/home;
 
-                daniel_public = import ./home/daniel/home {withSecrets = false;};
+                daniel_public = import ./home/daniel/home;
             };
 
             packageListNames = lib.getDirNamesOnly ./pkgs/programs;

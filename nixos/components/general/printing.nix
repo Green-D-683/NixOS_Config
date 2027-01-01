@@ -1,7 +1,6 @@
 {
     config,
     pkgs,
-    system,
     lib,
     ...
 }: {
@@ -10,7 +9,7 @@
         services = {
             printing = {
                 enable = true;
-                drivers = lib.optionals (system == "x86_64-linux") [
+                drivers = lib.optionals (pkgs.stdenv.targetPlatform.system == "x86_64-linux") [
                     pkgs.cups-brother-hll3230cdw
                 ];
             };

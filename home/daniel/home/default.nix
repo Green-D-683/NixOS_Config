@@ -1,5 +1,3 @@
-{
-    withSecrets ? true,
-}: {lib, ...}: {
+{lib, ...}: {
     imports = lib.getDirRec ./.;
 }

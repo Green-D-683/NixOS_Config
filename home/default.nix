@@ -27,7 +27,7 @@ in {
                     cfg = config.userConfig;
                 in {
                     ${name} =
-                        import "${(lib.getUser name cfg).moduleDir}/${name}/home/default.nix" {withSecrets = true;};
+                        import "${(lib.getUser name cfg).moduleDir}/${name}/home/default.nix";
                 })
                 config.userConfig.users);
             sharedModules = [
