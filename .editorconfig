@@ -1,0 +1,11 @@
+[*.sh]
+# like -i=4
+indent_style = space
+indent_size = 4
+
+language_dialect   = bash
+simplify           = false
+binary_next_line   = true
+case_indent        = true
+space_redirects    = true
+block_next_line    = false

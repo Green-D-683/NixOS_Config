@@ -1,8 +1,11 @@
 {
     treefmt,
     alejandra,
+    shfmt,
     fetchFromGitHub,
     formats,
+    writeShellApplication,
+    coreutils,
 
     self,
     lib,
@@ -31,12 +34,35 @@
             });
 in
     treefmt.withConfig {
-        settings.formatter.default = {
-            command = "${alejandra_pkg}/bin/alejandra";
-            options = [
-                "--experimental-config"
-                ((formats.toml {}).generate "alejandra.toml" configFinal)
-            ];
-            includes = ["*.nix"];
+        settings.formatter = {
+            nix = {
+                command = "${alejandra_pkg}/bin/alejandra";
+                options = [
+                    "--experimental-config"
+                    ((formats.toml {}).generate "alejandra.toml" configFinal)
+                ];
+                includes = ["*.nix"];
+            };
+            shell = {
+                command = lib.getExe (writeShellApplication {
+                    name = "shfmt-treefmt";
+                    runtimeInputs = [coreutils shfmt];
+                    text = ''
+                        for f in "$@"; do
+                          if [[ "$(realpath "$f")" == "$PWD"/* ]]; then
+                            # nix fmt: a real file in the repo
+                            shfmt -w --apply-ignore "$f"
+                          else
+                            # --stdin: a temp file outside the repo
+                            out="$(mktemp)"
+                            shfmt --filename "$PWD/stdin.sh" < "$f" > "$out"
+                            cat "$out" > "$f"
+                            rm "$out"
+                          fi
+                        done
+                    '';
+                });
+                includes = ["*.sh"];
+            };
         };
     }

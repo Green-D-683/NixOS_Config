@@ -2,23 +2,23 @@
 
 set -e pipefail
 
-if ! command -v nix &>/dev/null; then
-	while true; do
-		read -p "A Nix installation could not be found. Would you like to install Nix now? (y/n) " yn
+if ! command -v nix &> /dev/null; then
+    while true; do
+        read -p "A Nix installation could not be found. Would you like to install Nix now? (y/n) " yn
 
-		case $yn in
-		[yY])
-			echo "Installing Nix..."
-			sh <(curl -L https://nixos.org/nix/install)
-			. /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
-			;;
-		[nN])
-			echo "Exiting..."
-			exit
-			;;
-		*) echo "Invalid response" ;;
-		esac
-	done
+        case $yn in
+            [yY])
+                echo "Installing Nix..."
+                sh <(curl -L https://nixos.org/nix/install)
+                . /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
+                ;;
+            [nN])
+                echo "Exiting..."
+                exit
+                ;;
+            *) echo "Invalid response" ;;
+        esac
+    done
 fi
 
 echo "Making sure the flake inputs are up-to-date..."

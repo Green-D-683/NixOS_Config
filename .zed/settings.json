@@ -19,6 +19,25 @@
           ]
         }
       }
+    },
+    "Shell Script": {
+        "tab_size": 4,
+        "hard_tabs": false,
+        "format_on_save": "on",
+        "remove_trailing_whitespace_on_save": true,
+        "formatter": {
+          "external": {
+            "command": "nix",
+            "arguments": [
+                "fmt",
+                "--",
+                "--tree-root-file",
+                "flake.nix",
+                "--stdin",
+                "{buffer_path}"
+            ]
+          }
+        }
     }
   }
 }

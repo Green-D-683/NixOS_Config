@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 
-Help()
-{
+Help() {
     printf "Build a disk image of a nixos system, and optionally write this disk image to a storage device\n\n"
     printf "Syntax: $0 [-h|s|d]\n"
     echo "-h  Print this help message"
@@ -10,31 +9,30 @@ Help()
     printf "\nExample:\n$0 -s UnknownPi4 -d /dev/sdb\n"
 }
 
-while getopts s:d:h OPTION
-do
-  case $OPTION in
-    s)
-        sflag=1
-        system="$OPTARG"
-        ;;
-    d)
-        dflag=1
-        device="$OPTARG"
-        ;;
-    h)
-        Help
-        exit 0
-        ;;
-    :)
-        echo "Option -{$OPTARG} requires an argument."
-        exit 1
-        ;;
-    \?)
-        # Invalid Options - wildcard catch
-        echo "Error: Invalid option: $option"
-        exit 1
-        ;;
-  esac
+while getopts s:d:h OPTION; do
+    case $OPTION in
+        s)
+            sflag=1
+            system="$OPTARG"
+            ;;
+        d)
+            dflag=1
+            device="$OPTARG"
+            ;;
+        h)
+            Help
+            exit 0
+            ;;
+        :)
+            echo "Option -{$OPTARG} requires an argument."
+            exit 1
+            ;;
+        \?)
+            # Invalid Options - wildcard catch
+            echo "Error: Invalid option: $option"
+            exit 1
+            ;;
+    esac
 done
 
 if [[ $OSTYPE == "darwin"* ]]; then
@@ -98,12 +96,11 @@ if [ $sflag ]; then
             exit 5
         fi
 
-
     else
-        printf "\nNot writing to drive, drive location not provided: \n - for usage, see `$0 -h`\n"
+        printf "\nNot writing to drive, drive location not provided: \n - for usage, see $($0 -h)\n"
         exit 0
     fi
 
 else
-    printf "\nSystem Configuration to build not provided, see `$0 -h` for usage\n"
+    printf "\nSystem Configuration to build not provided, see $($0 -h) for usage\n"
 fi
