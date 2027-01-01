@@ -29,5 +29,7 @@
                 KWIN_FORCE_ASSUME_HDR_SUPPORT = 1;
             };
         };
+
+        programs.kde-pim.enable = false;
     };
 }
