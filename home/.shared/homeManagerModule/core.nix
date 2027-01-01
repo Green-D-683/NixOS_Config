@@ -4,8 +4,6 @@
     pkgs,
     ...
 }: {
-    imports = lib.getDirRec ./.;
-
     ## Use this to pass extra arguments to home-manager
     options = let
         mkOption = lib.mkOption;
@@ -56,6 +54,7 @@
         userModule = mkOption {
             type = lib.userModule "default";
             description = "User-Specific Configuration passed from NixOS";
+            visible = false;
         };
         isNixOS = lib.mkOption {
             type = types.bool;
@@ -67,10 +66,14 @@
             visible = false;
             default = config.args.isNixOnDroid;
         };
+        progListDir = lib.mkOption {
+            type = types.path;
+            visible = false;
+        };
     };
 
     config = let
-        packageLists = lib.attrMergeRec.attrListMerge (builtins.map (x: (import ../../pkgs/programs/${x}.nix {inherit pkgs;})) config.userModule.install-lists);
+        packageLists = lib.attrMergeRec.attrListMerge (builtins.map (x: (import "${config.progListDir}/${x}.nix" {inherit pkgs;})) config.userModule.install-lists);
     in {
         programs = {
             plasma = {

@@ -148,24 +148,22 @@
                 daniel-x86_64-linux = _daniel "x86_64-linux";
                 daniel-aarch64-linux = _daniel "aarch64-linux";
             };
-            homeManagerModules = {
-                # Common configuration shared by all users
-                shared = {...}: {
-                    imports = [
-                        ./home/.shared
-                        inputs.plasma-manager.homeModules.plasma-manager
-                        inputs.sops-nix.homeManagerModules.sops
-                    ];
+            homeManagerModules = let
+                prev = lib.flakeHelpers.findHomeManagerModules ./home;
+            in
+                prev
+                // {
+                    shared = {...}: {
+                        imports = [
+                            prev.shared
+                            inputs.plasma-manager.homeModules.plasma-manager
+                            inputs.sops-nix.homeManagerModules.sops
+                            {
+                                progListDir = ./pkgs/programs;
+                            }
+                        ];
+                    };
                 };
-                # Sets up a systemd service to automatically mount configured rclone remotes when network online
-                rclone = {...}: {
-                    imports = [./home/.shared/network/rclone.nix ./home/.shared/network/nm-wait-online.nix];
-                };
-                # User configuration for daniel
-                daniel = import ./home/daniel/home;
-
-                daniel_public = import ./home/daniel/home;
-            };
 
             packageListNames = lib.getDirNamesOnly ./pkgs/programs;
 

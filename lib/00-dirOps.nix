@@ -9,14 +9,18 @@
 
     dirOps = rec
     {
-        mapDirRec = f: dir: let
+        _mapDirRec = getter: f: dir: let
             imm = f dir;
-            subDirs = getSubDirNames dir;
+            subDirs = getter dir;
         in
             if (subDirs != []) then
-                imm ++ (lib.lists.flatten (builtins.map (subdir: (mapDirRec f "${dir}/${subdir}")) subDirs))
+                imm ++ (lib.lists.flatten (builtins.map (subdir: (_mapDirRec getter f "${dir}/${subdir}")) subDirs))
             else
                 imm;
+
+        mapDirRec = _mapDirRec getSubDirNames;
+
+        mapDirRecAll = _mapDirRec getSubDirNamesAll;
 
         getDir = getNixFilesF;
 
@@ -53,7 +57,14 @@
 
         findFileRec = find: mapDirRec (findFile find);
 
-        findDirRec = find: mapDirRec (dir: lib.optional (builtins.elem find (getSubDirNames dir)) "${dir}/${find}");
+        _findDirRec = {
+            getter,
+            mapper,
+        }: find: mapper (dir: lib.optional (builtins.elem find (getter dir)) "${dir}/${find}");
+
+        findDirRec = _findDirRec {getter = getSubDirNames; mapper = mapDirRec;};
+
+        findDirRecAll = _findDirRec {getter = getSubDirNamesAll; mapper = mapDirRecAll;};
 
         getParent = builtins.dirOf;
 
