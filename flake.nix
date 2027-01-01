@@ -140,7 +140,7 @@
                         #system = "x86_64-linux";
                         modules = [
                             (import ./home/daniel/home/default.nix)
-                            #self.homeManagerModules.shared
+                            self.homeManagerModules.shared
                         ];
                         extraSpecialArgs = {inherit inputs;};
                     };
@@ -150,20 +150,24 @@
             };
             homeManagerModules = let
                 prev = lib.flakeHelpers.findHomeManagerModules ./home;
-            in
-                prev
-                // {
-                    shared = {...}: {
-                        imports = [
-                            prev.shared
-                            inputs.plasma-manager.homeModules.plasma-manager
-                            inputs.sops-nix.homeManagerModules.sops
-                            {
-                                progListDir = ./pkgs/programs;
-                            }
-                        ];
+                prevShared =
+                    prev
+                    // {
+                        # Override Shared Module with input imports, to avoid depending on inputs in the module
+                        shared = {...}: {
+                            imports = [
+                                prev.shared
+                                inputs.plasma-manager.homeModules.plasma-manager
+                                inputs.sops-nix.homeManagerModules.sops
+                                {
+                                    progListDir = ./pkgs/programs;
+                                }
+                            ];
+                        };
                     };
-                };
+            in
+                # Use *-public modules to avoid failing to load locked SOPS secrets
+                prevShared // lib.mapAttrs' (name: module: {name = "${name}-public"; value = {...}: {imports = [prevShared.public module];};}) (lib.attrsets.filterAttrs (name: _: name != "public") prevShared);
 
             packageListNames = lib.getDirNamesOnly ./pkgs/programs;
 
@@ -204,6 +208,7 @@
                                 nixd
                                 sops
                                 age
+                                # Raise Call Stack Size for Nix repl/eval
                                 (pkgs.writeShellScriptBin "nix" ''
                                     ulimit -s "$(ulimit -Hs)"
                                     exec ${lib.getExe pkgs.nix} "$@"
