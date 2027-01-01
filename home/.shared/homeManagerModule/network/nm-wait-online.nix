@@ -2,7 +2,10 @@
     # Copy of NetworkManager-wait-online system-level service
     systemd.user = {
         services.network-wait-online = {
-            Unit.Description = "Network Wait Online";
+            Unit = {
+                Description = "Network Wait Online";
+                Conflicts = ["sleep.target"];
+            };
             Service = {
                 Type = "oneshot";
                 ExecStart = let
@@ -36,7 +39,10 @@
             Install.WantedBy = ["timers.target"];
         };
         targets.network-dependent = {
-            Unit.Description = "Start Network-Dependent Services, triggered on completion of network-wait-online.service";
+            Unit = {
+                Description = "Start Network-Dependent Services, triggered on completion of network-wait-online.service";
+                Conflicts = ["sleep.target"];
+            };
             Target = {};
         };
     };

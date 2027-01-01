@@ -4,7 +4,7 @@
     ...
 }: {
     imports = [
-        ./nm-wait-online.nix
+        ../../nm-wait-online.nix
     ];
 
     home = {
